@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         status.text = if (isServiceOn()) {
             "Skiper is ON.\nJust open YouTube."
         } else {
-            "Skiper is OFF.\nTap below, then Installed apps > Skiper > On."
+            "Skiper is OFF.\nTap below, then Installed apps > Skiper VOSS > On."
         }
     }
 
