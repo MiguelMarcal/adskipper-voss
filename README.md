@@ -16,10 +16,34 @@ Needs Android 11 or newer. Do all of this on the phone:
 
 1. **Samsung only:** turn off Settings > Security and privacy > **Auto Blocker**. You can turn it back on afterwards.
 2. Download **[adskipper.apk](https://github.com/MiguelMarcal/adskipper-voss/releases/latest/download/adskipper.apk)** and open it. If asked, allow your browser to install apps.
+   If you see "App blocked to protect your device", [install over USB](#app-blocked-to-protect-your-device) instead.
 3. Open **AdSkipper VOSS**, tap **Open accessibility settings**, then turn on **Installed apps > AdSkipper VOSS**.
 4. **If Android says "Restricted setting":** go back to AdSkipper, tap **Blocked?**, then **⋮ > Allow restricted settings**, and repeat step 3.
 
 AdSkipper should now say it is ON. Just open YouTube.
+
+### "App blocked to protect your device"
+
+This message comes from Google Play Protect. It blocks apps downloaded from a browser if they ask for powerful permissions,
+such as accessibility, because scam apps use them too. It doesn't mean that something harmful was found in AdSkipper.
+
+Installing over USB from a computer usually avoids the block, and Play Protect stays on:
+
+1. On the computer, download [adskipper.apk](https://github.com/MiguelMarcal/adskipper-voss/releases/latest/download/adskipper.apk)
+   and Google's [platform tools](https://developer.android.com/tools/releases/platform-tools), and unzip the tools.
+2. On the phone, open Settings > About phone (on Samsung, then **Software information**) and tap **Build number** 7 times.
+   Then turn on **USB debugging** in Developer options. On Samsung, **Auto Blocker** has to be off.
+3. Connect the phone by USB and tap **Allow** when it asks about USB debugging.
+4. Put `adskipper.apk` in the unzipped `platform-tools` folder, open a terminal there and run:
+
+   ```sh
+   ./adb install -r adskipper.apk     # Linux and Mac
+   .\adb install -r adskipper.apk     # Windows (PowerShell)
+   ```
+
+5. Continue from step 3 of [Install](#install), then turn **USB debugging** off again.
+
+### Good to know
 
 If your phone stops AdSkipper in the background, set its battery use to **Unrestricted** in the app's settings page.
 Android may also warn that the developer is unverified, because AdSkipper is not on the Play Store.
@@ -56,7 +80,7 @@ Battery use should be very small, but it hasn't been measured. You can check it 
 - **Banking apps** may complain or refuse to open while an accessibility service is on. If so, turn AdSkipper off in
   Accessibility settings while you use them.
 
-After installing, turn **Auto Blocker** back on and turn off **Install unknown apps** for your browser.
+After installing, turn **Auto Blocker** back on, and turn off **USB debugging** and **Install unknown apps** for your browser.
 
 ## Build
 
