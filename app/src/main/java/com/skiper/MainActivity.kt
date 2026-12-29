@@ -47,9 +47,9 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         status.text = if (isServiceOn()) {
-            "AdSkiper is ON.\nJust open YouTube."
+            "AdSkipper is ON.\nJust open YouTube."
         } else {
-            "AdSkiper is OFF.\nTap below, then Installed apps > AdSkiper VOSS > On."
+            "AdSkipper is OFF.\nTap below, then Installed apps > AdSkipper VOSS > On."
         }
     }
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AdSkiper VOSS</string>
+    <string name="app_name">AdSkipper VOSS</string>
     <string name="service_description">Taps the Skip button on YouTube ads for you. It only looks at the YouTube app, and has no internet access.</string>
 </resources>
