@@ -2,4 +2,9 @@
 <resources>
     <string name="app_name">AdSkipper VOSS</string>
     <string name="service_description">Taps the Skip button on YouTube ads for you. It only looks at the YouTube app, and has no internet access.</string>
+    <string name="screen_tap">Backup screen tap (less safe)</string>
+    <string name="screen_tap_risk_title">Turn on a less safe option?</string>
+    <string name="screen_tap_risk">Only turn this on if AdSkipper sees the Skip button but fails to press it.\n\nIt taps the place on the screen where the button says it is. A malicious app pretending to be YouTube could choose that place, and make AdSkipper tap something else, such as \"Allow\" on a permission prompt.\n\nWith this off, AdSkipper only presses the button itself, so that can\'t happen.</string>
+    <string name="screen_tap_keep_off">Keep off</string>
+    <string name="screen_tap_turn_on">Turn on anyway</string>
 </resources>

@@ -76,10 +76,13 @@ class SkipAdService : AccessibilityService() {
         lastAttemptAt = now
         attempts++
 
-        // Try a normal click first. If the button is still there after that, tap the screen on it.
-        val clicked = attempts <= CLICKS_BEFORE_TAP && click(button)
-        if (!clicked) tap(button)
-        Log.i(TAG, "Attempt $attempts by ${if (clicked) "click" else "tap"} on ${button.viewIdResourceName}")
+        // Try a normal click first. If the button is still there after that, tap the screen on it,
+        // but only if the user turned that on.
+        val mayTap = screenTapAllowed
+        val clicked = (attempts <= CLICKS_BEFORE_TAP || !mayTap) && click(button)
+        if (!clicked && mayTap) tap(button)
+        val result = if (clicked) "click" else if (mayTap) "tap" else "nothing (not clickable, screen tap is off)"
+        Log.i(TAG, "Attempt $attempts by $result on ${button.viewIdResourceName}")
     }
 
     private fun click(button: AccessibilityNodeInfo): Boolean {

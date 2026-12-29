@@ -46,6 +46,11 @@ Battery use should be very small, but it hasn't been measured. You can check it 
   to YouTube comes from AdSkipper's own settings and code, not from Android.
 - **What it looks at:** while YouTube is visible, it checks which app each window on screen belongs to, and only searches
   YouTube's. It doesn't save what you do. It only writes a short technical log line when it presses Skip.
+- **Backup screen tap (off by default, less safe):** if a normal click ever fails, you can turn on a backup in the app that
+  taps the place on the screen where the button says it is. A malicious app posing as YouTube could choose that place and
+  make AdSkipper tap something else, such as "Allow" on a permission prompt. Android makes posing as YouTube hard, but not
+  impossible. With the backup off, a fake app could only get its own button pressed. Android lists the ability to perform
+  gestures either way, because an app can't ask for it later.
 - **No internet permission:** it can't send data online itself.
 - **No automatic updates:** the app only changes when you install a new version. Only download it from this repo.
 - **Banking apps** may complain or refuse to open while an accessibility service is on. If so, turn AdSkipper off in
@@ -58,7 +63,8 @@ After installing, turn **Auto Blocker** back on and turn off **Install unknown a
 Needs JDK 21 and the Android SDK (platform 36).
 
 ```sh
-./gradlew assembleDebug
+./gradlew assembleDebug        # build the app
+./gradlew testDebugUnitTest    # run the tests
 ```
 
 ## Note

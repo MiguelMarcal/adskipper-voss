@@ -13,9 +13,11 @@ android {
         applicationId = "com.skiper"
         minSdk = 30
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
+
+    testOptions.unitTests.isIncludeAndroidResources = true
 
     if (keystore != null) {
         signingConfigs.create("release") {
@@ -26,4 +28,9 @@ android {
         }
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
