@@ -30,6 +30,29 @@ AdSkipper is an [accessibility service](app/src/main/java/com/skiper/SkipAdServi
 screen changes, and it also checks once a second while YouTube is visible. It finds the button by its ID, or by its
 label if the ID changes, and clicks it.
 
+## Battery
+
+AdSkipper stays switched on, but it only works while YouTube is on screen:
+
+- **YouTube closed:** it sits in memory doing nothing. Android only wakes it for events from YouTube.
+- **YouTube on screen:** it looks for the Skip button when the screen changes (a few times a second at most), plus once a
+  second as a backup. It takes no screenshots.
+
+Battery use should be very small, but it hasn't been measured. You can check it on your phone in Settings > Battery.
+
+## Security
+
+- **The permission is powerful.** Android's accessibility access could let an app read and tap things in any app. The limit
+  to YouTube comes from AdSkipper's own settings and code, not from Android.
+- **What it looks at:** while YouTube is visible, it checks which app each window on screen belongs to, and only searches
+  YouTube's. It doesn't save what you do. It only writes a short technical log line when it presses Skip.
+- **No internet permission:** it can't send data online itself.
+- **No automatic updates:** the app only changes when you install a new version. Only download it from this repo.
+- **Banking apps** may complain or refuse to open while an accessibility service is on. If so, turn AdSkipper off in
+  Accessibility settings while you use them.
+
+After installing, turn **Auto Blocker** back on and turn off **Install unknown apps** for your browser.
+
 ## Build
 
 Needs JDK 21 and the Android SDK (platform 36).
