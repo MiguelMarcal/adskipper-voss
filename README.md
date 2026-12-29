@@ -41,3 +41,8 @@ Needs JDK 21 and the Android SDK (platform 36).
 ## Note
 
 Skiper is not affiliated with YouTube or Google. Skipping ads automatically may go against YouTube's terms of service.
+
+## License
+
+Copyright (C) 2026 MiguelMarcal. Licensed under the [GNU GPL v3.0](LICENSE): you can use, change and share this app, but
+if you share your own version, you have to share its source code under the same license.
