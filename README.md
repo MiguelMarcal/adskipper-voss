@@ -4,6 +4,8 @@ A small Android app that taps YouTube's **Skip** button for you as soon as it ap
 
 It has no internet access and only looks at the YouTube app. Ads without a Skip button still play.
 
+[![Download APK](https://img.shields.io/badge/Download-APK-2E7D5B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MiguelMarcal/adskipper-voss/releases/latest/download/adskipper.apk)
+
 ## What is VOSS?
 
 **VOSS** means **Vibe-coded Open Source Software**. It's a play on FOSS (Free and Open Source Software): the app was made
